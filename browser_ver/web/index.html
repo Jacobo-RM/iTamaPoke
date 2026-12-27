@@ -33,7 +33,21 @@
   }
   canvas {
     touch-action: none; image-rendering: pixelated;
-    width: min(100vw, calc(100vh - 110px), 466px); height: auto; aspect-ratio: 1;
+    width: 84%; height: auto; aspect-ratio: 1; display: block;
+    border-radius: 50%; background: #0b0d13;
+    box-shadow: 0 0 0 5px #15171f, 0 0 0 9px #ffd9a8, 0 0 0 10px rgba(0,0,0,.35);
+  }
+  /* The battle screen draws names near the corners: squarer there. */
+  #shell.wide canvas { border-radius: 30%; }
+  /* Tamagotchi shell: an egg-shaped case around the round screen. */
+  #shell {
+    --w: min(calc(100vw - 12px), calc((100vh - 190px) / 1.12), 540px);
+    width: var(--w); height: calc(var(--w) * 1.12); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    box-sizing: border-box; padding-top: calc(var(--w) * .05);
+    border-radius: 50% 50% 50% 50% / 56% 56% 44% 44%;
+    background: radial-gradient(circle at 32% 16%, #ffb27a 0%, #f47b3a 38%, #d9541e 78%, #b23f12 100%);
+    box-shadow: inset 0 -10px 22px rgba(0,0,0,.28), inset 0 6px 12px rgba(255,255,255,.35), 0 10px 26px rgba(0,0,0,.5);
   }
   #status {
     font: 11px/1.4 -apple-system, system-ui, sans-serif; color: #8a93a6;
@@ -70,7 +84,7 @@
 <input id="dexEntryInput" type="file" accept=".txt" multiple>
 <input id="cryInput" type="file" accept=".m4a,.mp3,.wav,.ogg" multiple>
 <input id="saveInput" type="file" accept=".tpsave,.bin,application/octet-stream">
-<canvas id="tp" width="466" height="466"></canvas>
+<div id="shell"><canvas id="tp" width="466" height="466"></canvas></div>
 <div id="status">loading…</div>
 <div id="build"></div>
 <script>
@@ -102,6 +116,22 @@ window.addEventListener("unhandledrejection", (e) => {
 <script src="expedition.js"></script>
 <script src="ceremony.js"></script>
 <script src="main.js"></script>
+<script>
+// The streak badge sits in the top-left corner, which the round screen cuts
+// off: same badge, moved to the top centre.
+window.drawStreakBadge = function (ink) {
+  const streak = fns.streak();
+  if (streak < 1) return;
+  drawFlame(212, 14, 17);
+  ctx.textAlign = "left";
+  ctx.font = "bold 15px monospace";
+  ctx.fillStyle = ink;
+  ctx.fillText(String(streak), 234, 28);
+};
+setInterval(() => {
+  document.getElementById("shell").classList.toggle("wide", screen === "battle");
+}, 150);
+</script>
 <script>
 // Offline install (see sw.js). Only registers on https:// or localhost --
 // the browser refuses it anywhere else, and a plain dev server is fine
