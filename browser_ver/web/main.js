@@ -28,10 +28,10 @@ const UI = {
 // short-circuited to feedBerry(0)). CLEAN starts the bath, which washes the
 // creature only once the suds finish -- see behaviour.js's stepBath.
 const BUTTONS = [
-  { x: 140, y: 390, label: "FEED",  icon: () => TPIcon.food,  action: (now) => { feedMenuUntil = now + 6000; } },
-  { x: 202, y: 404, label: "PLAY",  icon: () => TPIcon.play,  action: () => { screen = "gamemenu"; } },
-  { x: 264, y: 404, label: "LIGHT", icon: () => TPIcon.light, action: () => Module._tp_toggle_light() },
-  { x: 326, y: 390, label: "CLEAN", icon: () => TPIcon.clean, action: (now) => {
+  { x: 127, y: 393, label: "FEED",  icon: () => TPIcon.food,  action: (now) => { feedMenuUntil = now + 6000; } },
+  { x: 198, y: 411, label: "PLAY",  icon: () => TPIcon.play,  action: () => { screen = "gamemenu"; } },
+  { x: 268, y: 411, label: "LIGHT", icon: () => TPIcon.light, action: () => Module._tp_toggle_light() },
+  { x: 339, y: 393, label: "CLEAN", icon: () => TPIcon.clean, action: (now) => {
     startBath(now, fns.isEgg() !== 0, fns.sleeping() !== 0, fns.ceremony());
   } },
 ];
