@@ -33,22 +33,38 @@
   }
   canvas {
     touch-action: none; image-rendering: pixelated;
-    width: 84%; height: auto; aspect-ratio: 1; display: block;
+    width: 74%; height: auto; aspect-ratio: 1; display: block;
     border-radius: 50%; background: #0b0d13;
     box-shadow: 0 0 0 5px #15171f, 0 0 0 9px #ffd9a8, 0 0 0 10px rgba(0,0,0,.35);
   }
   /* The battle screen draws names near the corners: squarer there. */
-  #shell.wide canvas { border-radius: 30%; }
-  /* Tamagotchi shell: an egg-shaped case around the round screen. */
+  #shell.wide canvas { border-radius: 36%; }
+  /* Shell: a round, ember-coloured ball with the screen in the middle and
+     the three buttons under it. */
   #shell {
-    --w: min(calc(100vw - 12px), calc((100vh - 150px) / 1.12), 540px);
-    width: var(--w); height: calc(var(--w) * 1.12); flex: none;
-    display: flex; align-items: center; justify-content: center;
-    box-sizing: border-box; padding-top: calc(var(--w) * .05);
-    border-radius: 50% 50% 50% 50% / 56% 56% 44% 44%;
-    background: radial-gradient(circle at 32% 16%, #ffb27a 0%, #f47b3a 38%, #d9541e 78%, #b23f12 100%);
-    box-shadow: inset 0 -10px 22px rgba(0,0,0,.28), inset 0 6px 12px rgba(255,255,255,.35), 0 10px 26px rgba(0,0,0,.5);
+    --w: min(calc(100vw - 8px), calc(100vh - 150px), 560px);
+    position: relative; width: var(--w); height: var(--w); flex: none;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 12%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 32%),
+      radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 55%, rgba(70,15,0,.5) 74%),
+      repeating-conic-gradient(from -11.25deg at 50% 43%, #ffb347 0deg 11.25deg, #e8602a 11.25deg 22.5deg);
+    box-shadow: inset 0 0 0 3px #7c2a0c, 0 12px 28px rgba(0,0,0,.55);
   }
+  #shell canvas { position: absolute; left: 13%; top: 6%; }
+  .pad {
+    position: absolute; width: 12%; aspect-ratio: 1; padding: 0; border: 0;
+    transform: translate(-50%, -50%); border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 35% 28%, #fff6e2, #ffd9a8 45%, #d99a55);
+    box-shadow: 0 0 0 3px #7c2a0c, 0 5px 0 2px #5c1e08;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  .pad::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; }
+  .pad:active { transform: translate(-50%, calc(-50% + 4px)); box-shadow: 0 0 0 3px #7c2a0c, 0 1px 0 2px #5c1e08; }
+  #btnA { left: 30.5%; top: 86.5%; }
+  #btnB { left: 50%; top: 90.5%; }
+  #btnC { left: 69.5%; top: 86.5%; }
   #status {
     font: 11px/1.4 -apple-system, system-ui, sans-serif; color: #8a93a6;
     text-align: center; padding: 0 12px; pointer-events: none; min-height: 1.4em;
@@ -107,7 +123,11 @@
 <input id="dexEntryInput" type="file" accept=".txt" multiple>
 <input id="cryInput" type="file" accept=".m4a,.mp3,.wav,.ogg" multiple>
 <input id="saveInput" type="file" accept=".tpsave,.bin,application/octet-stream">
-<div id="shell"><canvas id="tp" width="466" height="466"></canvas></div>
+<div id="shell"><canvas id="tp" width="466" height="466"></canvas>
+  <button id="btnA" class="pad" type="button" aria-label="A: siguiente"></button>
+  <button id="btnB" class="pad" type="button" aria-label="B: aceptar"></button>
+  <button id="btnC" class="pad" type="button" aria-label="C: volver"></button>
+</div>
 <div id="status">loading…</div>
 <script>
 // Surface any startup failure in the status line instead of a silent
@@ -138,6 +158,7 @@ window.addEventListener("unhandledrejection", (e) => {
 <script src="expedition.js"></script>
 <script src="ceremony.js"></script>
 <script src="main.js"></script>
+<script src="pad.js"></script>
 <script>
 // The streak badge sits in the top-left corner, which the round screen cuts
 // off: same badge, moved to the top centre.

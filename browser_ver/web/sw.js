@@ -37,6 +37,7 @@ const FILES = [
   "./expedition.js",
   "./ceremony.js",
   "./main.js",
+  "./pad.js",
 ];
 
 self.addEventListener("install", (event) => {
