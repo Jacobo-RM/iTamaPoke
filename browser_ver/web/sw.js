@@ -5,8 +5,8 @@
 // from that cache, so once it's on the home screen it runs with no network
 // at all -- the phone never talks to the host again until a new version is
 // deployed. Nothing the user picks (sprites, cries, dex text) goes through
-// here: those live in IndexedDB, loaded from the local file picker, and are
-// never fetched from anywhere.
+// here: those live in IndexedDB, from the local file picker or from the pack
+// download the player asks for (spritepack.js).
 //
 // VERSION is replaced with the commit id by the deploy workflow, so every
 // deploy gets a fresh cache name; the old one is deleted on activate. While
@@ -38,6 +38,7 @@ const FILES = [
   "./ceremony.js",
   "./main.js",
   "./pad.js",
+  "./spritepack.js",
 ];
 
 self.addEventListener("install", (event) => {
